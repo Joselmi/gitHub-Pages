@@ -1,2 +1,2 @@
-# gitHub-Pages
+# GitHub-Pages
 Es mi primera github pages
