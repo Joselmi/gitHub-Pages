@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(openspec new *)",
+      "Bash(openspec instructions *)",
+      "Bash(openspec status *)",
+      "Bash(dir \"C:\\\\Users\\\\luis_\\\\Desktop\\\\8 SEM\\\\Fuentes de datos\\\\gitHub-Pages\\\\assets\")"
+    ]
+  }
+}

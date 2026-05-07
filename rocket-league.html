@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JL Santiago — Skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    /* ── Room: Workshop interior ── */
+    .rl-neon-ceiling {
+      position: fixed;
+      top: 48px;
+      left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, transparent 0%, #00cfff 30%, #00cfff 70%, transparent 100%);
+      animation: neon-pulse 2.5s ease-in-out infinite;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .rl-neon-ceiling::after {
+      content: '';
+      position: absolute;
+      top: 6px; left: 10%; right: 10%;
+      height: 80px;
+      background: linear-gradient(180deg, rgba(0,200,255,0.08) 0%, transparent 100%);
+    }
+
+    .rl-car-silhouette {
+      position: fixed;
+      bottom: 35vh;
+      right: 6%;
+      width: 200px;
+      height: 70px;
+      clip-path: polygon(
+        0% 70%, 8% 70%, 12% 40%, 22% 25%, 40% 20%, 60% 20%, 75% 25%, 85% 40%, 90% 70%,
+        100% 70%, 100% 85%, 88% 85%, 84% 100%, 76% 100%, 72% 85%, 28% 85%, 24% 100%, 16% 100%, 12% 85%, 0% 85%
+      );
+      background: rgba(0,180,255,0.10);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* task 8.2 — metal floor */
+    .room-floor {
+      background-color: #080c14;
+      background-image:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.06 0 0 0 0.07 0.06 0 0 0 0.08 0.08 0 0 0 0.12 0 0 0 1 0'/></filter><rect width='200' height='200' filter='url(%23t)'/></svg>"),
+        linear-gradient(0deg, rgba(0,180,255,0.06) 0%, transparent 40%);
+      background-blend-mode: screen, normal;
+    }
+
+    /* ── Content ── */
+    .game-title {
+      font-size: 1rem;
+      color: var(--color-primary);
+      text-shadow: 0 0 20px var(--color-primary), 0 0 40px rgba(0,180,255,0.3);
+      margin-bottom: 6px;
+      animation: flicker 5s infinite;
+    }
+
+    .game-subtitle {
+      font-size: 0.38rem;
+      color: var(--color-accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 36px;
+    }
+
+    .game-section { margin-bottom: 32px; }
+
+    .game-section h2 {
+      font-size: 0.45rem;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+      letter-spacing: 0.15em;
+      border-bottom: 1px solid rgba(255,100,0,0.3);
+      padding-bottom: 8px;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 32px;
+    }
+
+    .skill-row {
+      font-family: var(--font-pixel);
+      font-size: 0.38rem;
+    }
+
+    .skill-name {
+      color: var(--color-text);
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .skill-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .skill-equipped {
+      font-size: 0.28rem;
+      color: var(--color-accent);
+      opacity: 0.7;
+    }
+
+    .skill-bar-rl {
+      height: 8px;
+      background: rgba(0,200,255,0.12);
+      border: 1px solid rgba(0,200,255,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-bar-rl::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: linear-gradient(90deg, #00cfff, #0090c0);
+      box-shadow: 0 0 8px #00cfff;
+    }
+
+    .s80::after  { width: 80%; }
+    .s70::after  { width: 70%; }
+    .s90::after  { width: 90%; }
+    .s50::after  { width: 50%; }
+    .s75::after  { width: 75%; }
+    .s55::after  { width: 55%; }
+
+    .game-section p {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--color-text);
+      line-height: 1.8;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-family: var(--font-pixel);
+      font-size: 0.3rem;
+      color: var(--color-primary);
+      border: 1px solid var(--color-primary);
+      padding: 4px 8px;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body class="theme-rl scrollable">
+
+  <nav class="game-nav">
+    <a href="index.html" class="nav-home">⌂ MAP</a>
+    <a href="cv.html">PLAYER PROFILE</a>
+    <a href="rocket-league.html" class="active">SKILLS</a>
+    <a href="halo.html">EXPERIENCE</a>
+    <a href="rainbow-six.html">EDUCATION</a>
+    <a href="cod.html">ACHIEVEMENTS</a>
+  </nav>
+
+  <!-- task 7.3 / 8.3 — room interior elements -->
+  <div class="rl-neon-ceiling"></div>
+  <div class="rl-car-silhouette"></div>
+  <div class="room-floor"></div>
+
+  <div class="page-content">
+    <div class="content-panel panel-metal">
+
+      <h1 class="game-title">PLAYER LOADOUT</h1>
+      <div class="game-subtitle">// TECHNICAL SKILLS //</div>
+
+      <div class="game-section">
+        <h2>── PRIMARY WEAPONS ──</h2>
+        <div class="skill-grid">
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">SQL</span>
+              <span class="skill-equipped">8 / 10</span>
+            </div>
+            <div class="skill-bar-rl s80"></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Python</span>
+              <span class="skill-equipped">7 / 10</span>
+            </div>
+            <div class="skill-bar-rl s70"></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Math / Stats</span>
+              <span class="skill-equipped">9 / 10</span>
+            </div>
+            <div class="skill-bar-rl s90"></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">R</span>
+              <span class="skill-equipped">5 / 10</span>
+            </div>
+            <div class="skill-bar-rl s50"></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Power BI</span>
+              <span class="skill-equipped">5 / 10</span>
+            </div>
+            <div class="skill-bar-rl s50"></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label-row">
+              <span class="skill-name">Excel</span>
+              <span class="skill-equipped">7 / 10</span>
+            </div>
+            <div class="skill-bar-rl s70"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-section">
+        <h2>── EQUIPPED ABILITIES ──</h2>
+        <p>
+          Modelación estadística, series de tiempo, regresión, machine learning supervisado y no supervisado.
+          Visualización de datos, pipelines de transformación, análisis exploratorio.
+        </p>
+        <div class="tag-row">
+          <span class="tag">PANDAS</span>
+          <span class="tag">SCIKIT-LEARN</span>
+          <span class="tag">MATPLOTLIB</span>
+          <span class="tag">GGPLOT2</span>
+          <span class="tag">SEABORN</span>
+          <span class="tag">STATSMODELS</span>
+          <span class="tag">GIT</span>
+          <span class="tag">JUPYTER</span>
+        </div>
+      </div>
+
+      <div class="game-section">
+        <h2>── PASSIVE SKILLS ──</h2>
+        <p>
+          Pensamiento analítico, resolución de problemas cuantitativos, comunicación de resultados a audiencias técnicas y no técnicas.
+          Trabajo en equipo bajo plazos ajustados.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/loading.js"></script>
+</body>
+</html>

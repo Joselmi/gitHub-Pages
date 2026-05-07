@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JL Santiago — Player Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    /* ── Room: Library interior ── */
+
+    /* task 12.3 — bookshelves on left and right */
+    .cv-bookshelf {
+      position: fixed;
+      top: 48px;
+      bottom: 0;
+      width: 68px;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cv-bookshelf-left  { left: 0; }
+    .cv-bookshelf-right { right: 0; }
+
+    /* shelf backdrop */
+    .cv-bookshelf::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1a0e04 0%, #0f0804 100%);
+      border-right: 3px solid #3a2010;
+    }
+
+    .cv-bookshelf-right::before {
+      border-right: none;
+      border-left: 3px solid #3a2010;
+    }
+
+    .shelf-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 5px;
+      height: 62px;
+    }
+
+    .shelf-board {
+      position: relative;
+      z-index: 2;
+      height: 7px;
+      background: linear-gradient(180deg, #6a3a10 0%, #4a2408 100%);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.6);
+      margin: 0 1px;
+    }
+
+    .shelf-books {
+      display: flex;
+      align-items: flex-end;
+      gap: 1px;
+      padding: 0 4px;
+      height: 55px;
+    }
+
+    .book {
+      flex-shrink: 0;
+      border-radius: 1px 1px 0 0;
+      width: 9px;
+    }
+
+    /* task 12.4 — candles */
+    .cv-candle {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 16px;
+    }
+
+    .cv-candle-left  { left: 76px; bottom: 44vh; }
+    .cv-candle-right { right: 76px; bottom: 44vh; }
+
+    .cv-candle-flame {
+      width: 12px;
+      height: 18px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .cv-candle-flame::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 2px; right: 2px;
+      height: 16px;
+      background: radial-gradient(ellipse 60% 100% at 50% 90%, #ffdd00 0%, #ff9900 55%, #ff5500 85%, transparent 100%);
+      border-radius: 50% 50% 30% 30%;
+      transform-origin: bottom center;
+      animation: torch-flicker 2.2s ease-in-out infinite;
+    }
+
+    .cv-candle-flame::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 4px; right: 4px;
+      height: 9px;
+      background: radial-gradient(ellipse 60% 100% at 50% 90%, #fffce0 0%, #ffee80 70%, transparent 100%);
+      border-radius: 50%;
+      transform-origin: bottom center;
+      animation: torch-flicker 1.8s ease-in-out infinite reverse;
+      opacity: 0.9;
+    }
+
+    /* candle glow halo */
+    .cv-candle::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%; transform: translateX(-50%);
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,190,0,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cv-candle-body {
+      width: 8px;
+      height: 38px;
+      background: linear-gradient(180deg, #ede5c8 0%, #c4b48a 60%, #a89060 100%);
+      border-radius: 2px 2px 0 0;
+      position: relative;
+      box-shadow: 0 0 6px rgba(255,200,80,0.2);
+    }
+
+    /* wick */
+    .cv-candle-body::before {
+      content: '';
+      position: absolute;
+      top: -4px; left: 50%; transform: translateX(-50%);
+      width: 1px; height: 5px;
+      background: #2a1a08;
+    }
+
+    /* wax drip */
+    .cv-candle-body::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: -1px;
+      width: 5px; height: 10px;
+      background: rgba(237,229,200,0.7);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .cv-candle-base {
+      width: 14px;
+      height: 6px;
+      background: linear-gradient(180deg, #8a6030 0%, #6a4020 100%);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* task 12.2 — checkerboard stone floor */
+    .room-floor {
+      background-color: #0e0904;
+      background-image:
+        linear-gradient(45deg,  #1c1208 25%, transparent 25%),
+        linear-gradient(-45deg, #1c1208 25%, transparent 25%),
+        linear-gradient(45deg,  transparent 75%, #1c1208 75%),
+        linear-gradient(-45deg, transparent 75%, #1c1208 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    /* ── Layout ── */
+    .cv-layout {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .cv-avatar {
+      flex-shrink: 0;
+      width: 150px;
+      text-align: center;
+    }
+
+    .cv-avatar img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      image-rendering: pixelated;
+      border: 2px solid var(--color-accent);
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .cv-avatar .avatar-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 0 8px rgba(200,168,75,0.4));
+    }
+
+    .cv-avatar .avatar-name {
+      font-family: var(--font-pixel);
+      font-size: 0.36rem;
+      color: var(--color-accent);
+      line-height: 2;
+    }
+
+    .cv-main { flex: 1; }
+
+    .cv-header {
+      border-bottom: 1px solid rgba(200,168,75,0.3);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .cv-header h1 {
+      font-size: 0.85rem;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+      text-shadow: 0 0 12px rgba(200,168,75,0.4);
+    }
+
+    .cv-header .cv-meta {
+      font-family: var(--font-pixel);
+      font-size: 0.36rem;
+      color: var(--color-text);
+      line-height: 2;
+    }
+
+    .cv-section { margin-bottom: 26px; }
+
+    .cv-section h2 {
+      font-family: var(--font-pixel);
+      font-size: 0.44rem;
+      color: var(--color-accent);
+      margin-bottom: 14px;
+      letter-spacing: 0.15em;
+    }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 20px;
+    }
+
+    /* Quest log */
+    .quest-list { list-style: none; }
+
+    .quest-list li {
+      font-family: var(--font-pixel);
+      font-size: 0.36rem;
+      color: var(--color-text);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(200,168,75,0.1);
+      line-height: 1.9;
+    }
+
+    .quest-list li::before {
+      content: '▸ ';
+      color: var(--color-accent);
+    }
+
+    .quest-list li .quest-title {
+      color: var(--color-primary);
+    }
+
+    /* Achievement list */
+    .achievement-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .achievement-list li {
+      font-family: var(--font-pixel);
+      font-size: 0.36rem;
+      color: var(--color-text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.7;
+    }
+
+    .achievement-list li .badge {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* task 14.5 — Navigate Your Stats */
+    .navigate-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(200,168,75,0.25);
+    }
+
+    .navigate-section h2 {
+      font-family: var(--font-pixel);
+      font-size: 0.44rem;
+      color: var(--color-accent);
+      margin-bottom: 18px;
+      letter-spacing: 0.15em;
+    }
+
+    .nav-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .nav-card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid rgba(200,168,75,0.25);
+      padding: 14px 16px;
+      background: rgba(200,168,75,0.04);
+      position: relative;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .nav-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--color-accent);
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+
+    .nav-card:hover {
+      border-color: rgba(200,168,75,0.6);
+      background: rgba(200,168,75,0.08);
+    }
+
+    .nav-card:hover::before { opacity: 1; }
+
+    .nav-card-game {
+      font-family: var(--font-pixel);
+      font-size: 0.28rem;
+      color: var(--color-accent);
+      opacity: 0.65;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .nav-card-section {
+      font-family: var(--font-pixel);
+      font-size: 0.38rem;
+      color: var(--color-primary);
+      margin-bottom: 5px;
+    }
+
+    .nav-card-desc {
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="theme-cv scrollable">
+
+  <nav class="game-nav">
+    <a href="index.html" class="nav-home">⌂ MAP</a>
+    <a href="cv.html" class="active">PLAYER PROFILE</a>
+    <a href="rocket-league.html">SKILLS</a>
+    <a href="halo.html">EXPERIENCE</a>
+    <a href="rainbow-six.html">EDUCATION</a>
+    <a href="cod.html">ACHIEVEMENTS</a>
+  </nav>
+
+  <!-- task 7.3 / 12.2–12.4 — library room interior elements -->
+  <div class="cv-bookshelf cv-bookshelf-left">
+    <div class="shelf-section">
+      <div class="shelf-books">
+        <div class="book" style="height:50px;background:#5a1a12;"></div>
+        <div class="book" style="height:44px;background:#1a3a22;"></div>
+        <div class="book" style="height:48px;background:#1a2a5a;"></div>
+        <div class="book" style="height:52px;background:#4a2c10;"></div>
+        <div class="book" style="height:42px;background:#3a1a4a;"></div>
+        <div class="book" style="height:46px;background:#6a2010;"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-section">
+      <div class="shelf-books">
+        <div class="book" style="height:46px;background:#2a4a2a;"></div>
+        <div class="book" style="height:54px;background:#5a3010;"></div>
+        <div class="book" style="height:40px;background:#1a1a4a;"></div>
+        <div class="book" style="height:50px;background:#6a1818;"></div>
+        <div class="book" style="height:44px;background:#2a3a1a;"></div>
+        <div class="book" style="height:48px;background:#4a1a3a;"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-section">
+      <div class="shelf-books">
+        <div class="book" style="height:52px;background:#3a2a10;"></div>
+        <div class="book" style="height:44px;background:#1a4a38;"></div>
+        <div class="book" style="height:48px;background:#5a1a10;"></div>
+        <div class="book" style="height:42px;background:#2a1a5a;"></div>
+        <div class="book" style="height:50px;background:#4a3010;"></div>
+        <div class="book" style="height:46px;background:#1a3a10;"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-section">
+      <div class="shelf-books">
+        <div class="book" style="height:50px;background:#5a1a20;"></div>
+        <div class="book" style="height:46px;background:#1a2a4a;"></div>
+        <div class="book" style="height:54px;background:#3a2010;"></div>
+        <div class="book" style="height:42px;background:#2a4a20;"></div>
+        <div class="book" style="height:48px;background:#4a1a4a;"></div>
+        <div class="book" style="height:44px;background:#6a2418;"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+  </div>
+
+  <div class="cv-bookshelf cv-bookshelf-right">
+    <div class="shelf-section">
+      <div class="shelf-books">
+        <div class="book" style="height:46px;background:#1a3a28;"></div>
+        <div class="book" style="height:52px;background:#5a2010;"></div>
+        <div class="book" style="height:42px;background:#2a1a5a;"></div>
+        <div class="book" style="height:48px;background:#4a2c14;"></div>
+        <div class="book" style="height:50px;background:#6a1c14;"></div>
+        <div class="book" style="height:44px;background:#1a2a48;"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-section">
+      <div class="shelf-books">
+        <div class="book" style="height:50px;background:#3a1a48;"></div>
+        <div class="book" style="height:46px;background:#5a3014;"></div>
+        <div class="book" style="height:54px;background:#1a4a2a;"></div>
+        <div class="book" style="height:42px;background:#6a1a14;"></div>
+        <div class="book" style="height:48px;background:#2a3820;"></div>
+        <div class="book" style="height:44px;background:#4a1c38;"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-section">
+      <div class="shelf-books">
+        <div class="book" style="height:44px;background:#5a1c18;"></div>
+        <div class="book" style="height:50px;background:#1a3040;"></div>
+        <div class="book" style="height:46px;background:#3a2a10;"></div>
+        <div class="book" style="height:52px;background:#2a4a30;"></div>
+        <div class="book" style="height:42px;background:#4a1a30;"></div>
+        <div class="book" style="height:48px;background:#5a2808;"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-section">
+      <div class="shelf-books">
+        <div class="book" style="height:48px;background:#1a2a50;"></div>
+        <div class="book" style="height:44px;background:#5a1a18;"></div>
+        <div class="book" style="height:52px;background:#2a4218;"></div>
+        <div class="book" style="height:46px;background:#4a3410;"></div>
+        <div class="book" style="height:42px;background:#3a1a48;"></div>
+        <div class="book" style="height:50px;background:#6a2010;"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+  </div>
+
+  <!-- candles -->
+  <div class="cv-candle cv-candle-left">
+    <div class="cv-candle-flame"></div>
+    <div class="cv-candle-body"></div>
+    <div class="cv-candle-base"></div>
+  </div>
+  <div class="cv-candle cv-candle-right">
+    <div class="cv-candle-flame"></div>
+    <div class="cv-candle-body"></div>
+    <div class="cv-candle-base"></div>
+  </div>
+
+  <div class="room-floor"></div>
+
+  <div class="page-content">
+    <div class="content-panel panel-parchment">
+
+      <div class="cv-layout">
+
+        <!-- Avatar column -->
+        <div class="cv-avatar">
+          <span class="avatar-emoji">🧑‍💻</span>
+          <div class="avatar-name">JOSE LUIS<br/>SANTIAGO<br/>HEREDIA</div>
+        </div>
+
+        <!-- Main content -->
+        <div class="cv-main">
+          <div class="cv-header">
+            <h1>PLAYER PROFILE</h1>
+            <div class="cv-meta">
+              CLASS: Actuario &amp; Cs. de Datos<br/>
+              GUILD: ITAM · Ciudad de México<br/>
+              LEVEL: 8° semestre · 2021–2025
+            </div>
+          </div>
+
+          <!-- STATS -->
+          <div class="cv-section">
+            <h2>── STATS ──</h2>
+            <div class="stats-grid">
+              <div class="stat-bar"><span class="stat-label">SQL</span><div class="stat-track" data-fill="8"></div></div>
+              <div class="stat-bar"><span class="stat-label">Python</span><div class="stat-track" data-fill="7"></div></div>
+              <div class="stat-bar"><span class="stat-label">Math</span><div class="stat-track" data-fill="9"></div></div>
+              <div class="stat-bar"><span class="stat-label">Power BI</span><div class="stat-track" data-fill="5"></div></div>
+              <div class="stat-bar"><span class="stat-label">Excel</span><div class="stat-track" data-fill="7"></div></div>
+              <div class="stat-bar"><span class="stat-label">Inglés</span><div class="stat-track" data-fill="8"></div></div>
+              <div class="stat-bar"><span class="stat-label">Español</span><div class="stat-track" data-fill="10"></div></div>
+              <div class="stat-bar"><span class="stat-label">Français</span><div class="stat-track" data-fill="4"></div></div>
+            </div>
+          </div>
+
+          <!-- QUEST LOG -->
+          <div class="cv-section">
+            <h2>── QUEST LOG ──</h2>
+            <ul class="quest-list">
+              <li>
+                <span class="quest-title">Internship — Sistemas Logístix</span><br/>
+                Jun–Jul 2024 · Jun–Jul 2025 · CDMX<br/>
+                SQL &amp; Python · ETL · Dash/Plotly · Power BI · KPIs estadísticos
+              </li>
+            </ul>
+          </div>
+
+          <!-- ACHIEVEMENTS -->
+          <div class="cv-section">
+            <h2>── ACHIEVEMENTS UNLOCKED ──</h2>
+            <ul class="achievement-list">
+              <li><span class="badge">🏆</span> Olimpiada Nacional de Matemáticas — Fase Nacional (2017)</li>
+              <li><span class="badge">🥇</span> Mejor promedio en Ciencias Actuariales — ITAM (2025)</li>
+              <li><span class="badge">📜</span> DELF A2 — Français (2017)</li>
+              <li><span class="badge">📜</span> Certificación Microsoft PowerPoint (2017)</li>
+              <li><span class="badge">📜</span> Certificación Adobe Dreamweaver (2022)</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- task 14.5 — Navigate Your Stats -->
+      <div class="navigate-section">
+        <h2>── NAVIGATE YOUR STATS ──</h2>
+        <div class="nav-cards">
+
+          <a href="rocket-league.html" class="nav-card">
+            <div class="nav-card-game">ROCKET LEAGUE</div>
+            <div class="nav-card-section">SKILLS</div>
+            <div class="nav-card-desc">SQL, Python, R, Power BI, Excel, Math/Stats — barras de habilidad técnica.</div>
+          </a>
+
+          <a href="halo.html" class="nav-card">
+            <div class="nav-card-game">HALO</div>
+            <div class="nav-card-section">EXPERIENCE</div>
+            <div class="nav-card-desc">Internships, proyectos y trabajos — misiones completadas y en progreso.</div>
+          </a>
+
+          <a href="rainbow-six.html" class="nav-card">
+            <div class="nav-card-game">RAINBOW SIX SIEGE</div>
+            <div class="nav-card-section">EDUCATION</div>
+            <div class="nav-card-desc">Licenciatura ITAM, cursos relevantes, certificaciones y dominio de idiomas.</div>
+          </a>
+
+          <a href="cod.html" class="nav-card">
+            <div class="nav-card-game">COD ZOMBIES</div>
+            <div class="nav-card-section">ACHIEVEMENTS</div>
+            <div class="nav-card-desc">Reconocimientos académicos, competencias, certificaciones y proyectos personales.</div>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.stat-track[data-fill]').forEach(track => {
+      const fill = parseInt(track.dataset.fill, 10);
+      for (let i = 0; i < 10; i++) {
+        const b = document.createElement('div');
+        b.className = 'stat-block' + (i < fill ? ' filled' : '');
+        track.appendChild(b);
+      }
+    });
+  </script>
+  <script src="js/loading.js"></script>
+</body>
+</html>

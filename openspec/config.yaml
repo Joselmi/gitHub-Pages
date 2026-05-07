@@ -1,0 +1,21 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+context: |
+  Personal website in GitHub Pages. Information about me and my CV. With thematical pages about videogames, especially Rocket League, Rainbow Six Siege, Halo, etc. I also like to play chess.
+  Tech stack: HTML, CSS, JavaScript (vanilla, no frameworks).
+#     We use conventional commits
+#     Domain: personal website
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

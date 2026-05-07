@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JL Santiago — Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    /* ── Room: Tactical Ops Room interior ── */
+
+    /* task 10.3 — screen panels on walls */
+    .r6-screen {
+      position: fixed;
+      background: #080808;
+      border: 1px solid rgba(255,140,0,0.4);
+      box-shadow: 0 0 12px rgba(255,140,0,0.15), inset 0 0 10px rgba(0,0,0,0.9);
+      background-image:
+        repeating-linear-gradient(0deg,  transparent, transparent 7px, rgba(255,140,0,0.04) 7px, rgba(255,140,0,0.04) 8px),
+        repeating-linear-gradient(90deg, transparent, transparent 7px, rgba(255,140,0,0.04) 7px, rgba(255,140,0,0.04) 8px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .r6-screen-1 { top: 72px; left: 3%; width: 100px; height: 90px; }
+    .r6-screen-2 { top: 72px; left: 116px; width: 70px; height: 90px; }
+    .r6-screen-3 { top: 72px; right: 3%; width: 100px; height: 90px; }
+    .r6-screen-4 { top: 72px; right: 116px; width: 70px; height: 90px; }
+
+    .r6-screen::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px; right: 3px;
+      height: 1px;
+      background: rgba(255,140,0,0.5);
+      box-shadow: 0 0 4px rgba(255,140,0,0.5);
+      animation: blink 3s step-end infinite;
+    }
+
+    /* task 10.4 — radar */
+    .r6-radar {
+      position: fixed;
+      bottom: 38vh;
+      left: 4%;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #050505;
+      border: 1px solid rgba(255,140,0,0.4);
+      box-shadow: 0 0 14px rgba(255,140,0,0.12);
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .r6-radar::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 70px; height: 70px;
+      margin: -35px 0 0 -35px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,140,0,0.2);
+      box-shadow:
+        0 0 0 18px rgba(255,140,0,0.05),
+        0 0 0 35px rgba(255,140,0,0.03);
+    }
+
+    .r6-radar-sweep {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 38px; height: 2px;
+      margin-top: -1px;
+      background: linear-gradient(90deg, rgba(255,140,0,0.9), transparent);
+      transform-origin: left center;
+      animation: radar-sweep 4s linear infinite;
+    }
+
+    /* task 10.2 — concrete floor */
+    .room-floor {
+      background-color: #0b0c0d;
+      background-image:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='t'><feTurbulence type='turbulence' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.08 0 0 0 0.10 0.07 0 0 0 0.10 0.08 0 0 0 0.12 0 0 0 1 0'/></filter><rect width='200' height='200' filter='url(%23t)'/></svg>"),
+        repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(255,140,0,0.03) 47px, rgba(255,140,0,0.03) 48px);
+      background-blend-mode: screen, normal;
+    }
+
+    /* ── Content ── */
+    .game-title {
+      font-size: 1rem;
+      color: var(--color-primary);
+      text-shadow: 0 0 16px var(--color-accent);
+      margin-bottom: 6px;
+    }
+
+    .game-subtitle {
+      font-size: 0.38rem;
+      color: var(--color-accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 36px;
+    }
+
+    .game-section { margin-bottom: 32px; }
+
+    .game-section h2 {
+      font-size: 0.45rem;
+      color: var(--color-accent);
+      margin-bottom: 18px;
+      letter-spacing: 0.15em;
+      border-bottom: 1px solid rgba(255,140,0,0.25);
+      padding-bottom: 8px;
+    }
+
+    .dossier-block {
+      border: 1px solid rgba(255,140,0,0.2);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      background: rgba(255,140,0,0.02);
+      position: relative;
+    }
+
+    .dossier-block::before {
+      content: '▌';
+      position: absolute;
+      left: -6px; top: 10px;
+      color: var(--color-accent);
+      font-size: 0.9rem;
+    }
+
+    .dossier-title {
+      font-family: var(--font-pixel);
+      font-size: 0.42rem;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-pixel);
+      font-size: 0.3rem;
+      color: var(--color-accent);
+      opacity: 0.7;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .dossier-block p {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--color-text);
+      line-height: 1.7;
+    }
+
+    .course-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .course-tag {
+      font-family: var(--font-pixel);
+      font-size: 0.28rem;
+      color: var(--color-accent);
+      border: 1px solid rgba(255,140,0,0.3);
+      padding: 4px 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .clearance-badge {
+      display: inline-block;
+      font-family: var(--font-pixel);
+      font-size: 0.32rem;
+      color: #000;
+      background: var(--color-accent);
+      padding: 4px 10px;
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body class="theme-r6 scrollable">
+
+  <nav class="game-nav">
+    <a href="index.html" class="nav-home">⌂ MAP</a>
+    <a href="cv.html">PLAYER PROFILE</a>
+    <a href="rocket-league.html">SKILLS</a>
+    <a href="halo.html">EXPERIENCE</a>
+    <a href="rainbow-six.html" class="active">EDUCATION</a>
+    <a href="cod.html">ACHIEVEMENTS</a>
+  </nav>
+
+  <!-- task 7.3 / 10.3–10.4 — room interior elements -->
+  <div class="r6-screen r6-screen-1"></div>
+  <div class="r6-screen r6-screen-2"></div>
+  <div class="r6-screen r6-screen-3"></div>
+  <div class="r6-screen r6-screen-4"></div>
+  <div class="r6-radar">
+    <div class="r6-radar-sweep"></div>
+  </div>
+  <div class="room-floor"></div>
+
+  <div class="page-content">
+    <div class="content-panel panel-briefing">
+
+      <h1 class="game-title">OPERATOR DOSSIER</h1>
+      <div class="game-subtitle">// EDUCATION &amp; TRAINING //</div>
+
+      <div class="game-section">
+        <h2>── PRIMARY CLEARANCE ──</h2>
+
+        <div class="dossier-block">
+          <span class="clearance-badge">CLEARANCE: ACTIVE</span>
+          <div class="dossier-title">Licenciatura en Actuaría</div>
+          <div class="dossier-meta">ITAM · Instituto Tecnológico Autónomo de México · 2021 — 2025</div>
+          <p>
+            Formación rigurosa en matemáticas, estadística, probabilidad y ciencias actuariales aplicadas.
+            Especialización en ciencia de datos: modelación, machine learning y análisis cuantitativo.
+          </p>
+          <div class="course-grid">
+            <span class="course-tag">PROBABILIDAD</span>
+            <span class="course-tag">ESTADÍSTICA</span>
+            <span class="course-tag">CÁLCULO</span>
+            <span class="course-tag">ÁLGEBRA LINEAL</span>
+            <span class="course-tag">ECONOMETRÍA</span>
+            <span class="course-tag">MACHINE LEARNING</span>
+            <span class="course-tag">BASES DE DATOS</span>
+            <span class="course-tag">FINANZAS</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="game-section">
+        <h2>── SECONDARY TRAINING ──</h2>
+
+        <div class="dossier-block">
+          <div class="dossier-title">Certificación / Curso relevante</div>
+          <div class="dossier-meta">Institución · Año</div>
+          <p>
+            Descripción breve del certificado o curso. Plataforma: Coursera, edX, DataCamp, etc.
+          </p>
+        </div>
+
+        <div class="dossier-block">
+          <div class="dossier-title">Otro curso o formación complementaria</div>
+          <div class="dossier-meta">Institución · Año</div>
+          <p>
+            Agrega aquí cursos extracurriculares, bootcamps, talleres o certificaciones adicionales.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="game-section">
+        <h2>── LANGUAGES ──</h2>
+        <div class="stat-bar"><span class="stat-label">Español</span><div class="stat-track" data-fill="10"></div></div>
+        <div class="stat-bar"><span class="stat-label">Inglés</span><div class="stat-track" data-fill="8"></div></div>
+        <div class="stat-bar"><span class="stat-label">Francés</span><div class="stat-track" data-fill="4"></div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.stat-track[data-fill]').forEach(track => {
+      const fill = parseInt(track.dataset.fill, 10);
+      for (let i = 0; i < 10; i++) {
+        const b = document.createElement('div');
+        b.className = 'stat-block' + (i < fill ? ' filled' : '');
+        track.appendChild(b);
+      }
+    });
+  </script>
+  <script src="js/loading.js"></script>
+</body>
+</html>

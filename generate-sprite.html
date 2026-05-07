@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pokémon Chibi Sprite Generator</title>
+
+  <style>
+
+    body {
+      background: #0d0d0d;
+      color: #eee;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      gap: 24px;
+    }
+
+    h2 {
+      color: #7fff7f;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .preview {
+      display: flex;
+      gap: 40px;
+      align-items: flex-end;
+    }
+
+    canvas {
+      image-rendering: pixelated;
+      border: 1px solid #333;
+      background: transparent;
+    }
+
+    .actual,
+    .large {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #888;
+    }
+
+    button {
+      background: #7fff7f;
+      color: #111;
+      border: none;
+      padding: 12px 32px;
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+    }
+
+    button:hover {
+      background: #afffaf;
+    }
+
+    p {
+      color: #888;
+      font-size: 12px;
+      text-align: center;
+      max-width: 420px;
+      line-height: 1.5;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h2>// POKÉMON CHIBI SPRITE //</h2>
+
+  <div class="preview">
+
+    <!-- REAL SIZE -->
+
+    <div class="actual">
+
+      <canvas
+        id="c"
+        width="16"
+        height="18"
+        style="width:16px;height:18px;"
+      ></canvas>
+
+      <span>16×18 actual</span>
+
+    </div>
+
+    <!-- BIG PREVIEW -->
+
+    <div class="large">
+
+      <canvas
+        id="big"
+        width="160"
+        height="180"
+        style="width:160px;height:180px;"
+      ></canvas>
+
+      <span>10× preview</span>
+
+    </div>
+
+  </div>
+
+  <button onclick="download()">
+    DOWNLOAD sprite.png
+  </button>
+
+  <p>
+    Sprite estilo Pokémon clásico GBA —
+    cabeza grande, cuerpo compacto,
+    pantalones cafés y zapatos negros.
+  </p>
+
+  <script>
+
+    // =====================================
+    // PALETTE
+    // =====================================
+
+    const _  = 0x00000000;
+
+    // Hair / outline
+    const H  = 0x1a1010FF;
+
+    // Skin
+    const S  = 0xc89060FF;
+
+    // Eyes
+    const E  = 0x2a1a0aFF;
+
+    // Jacket Pokémon style
+    const J  = 0x3f6fd1FF;
+    const JD = 0x294b91FF;
+
+    // Shirt
+    const RS = 0xf0f0f0FF;
+    const RD = 0x9c9c9cFF;
+
+    // Brown pants
+    const P  = 0x6b4a2bFF;
+    const PD = 0x4a321dFF;
+
+    // Black shoes
+    const SH = 0x050505FF;
+
+    // =====================================
+    // TOP
+    // 12 rows × 16 cols
+    // =====================================
+
+    const TOP = [
+
+      // Hair top
+      _,_,H,H,H,H,H,H,H,H,H,H,_,_,_,_,
+      _,H,H,H,H,H,H,H,H,H,H,H,H,_,_,_,
+
+      // Face
+      _,H,H,H,S,S,S,S,S,S,S,H,H,H,_,_,
+      _,H,H,S,S,S,S,S,S,S,S,S,H,H,_,_,
+
+      // Eyes
+      _,H,S,S,E,E,S,S,S,S,E,E,S,H,H,_,
+      _,H,S,S,S,S,S,S,S,S,S,S,S,H,H,_,
+
+      // Mouth
+      _,_,H,S,S,S,E,E,E,S,S,S,H,H,_,_,
+      _,_,_,H,S,S,S,S,S,S,S,H,H,_,_,_,
+
+      // Neck / upper clothes
+      _,_,J,J,J,RS,RD,S,S,RS,RD,J,J,_,_,_,
+      _,J,J,J,J,J,JD,JD,JD,J,J,J,J,J,_,_,
+
+      // Jacket lower
+      _,J,J,J,J,J,JD,JD,JD,J,J,J,J,J,_,_,
+      _,J,J,J,J,J,JD,JD,JD,J,J,J,J,J,_,_,
+    ];
+
+    // =====================================
+    // BOTTOM
+    // 6 rows × 16 cols
+    // =====================================
+
+    const BOTTOM = [
+
+      // Pants
+      _,_,_,P,P,P,_,_,_,_,P,P,P,_,_,_,
+      _,_,_,P,P,P,_,_,_,_,P,P,P,_,_,_,
+
+      // Pants shadow
+      _,_,_,PD,PD,PD,_,_,_,PD,PD,PD,_,_,_,_,
+
+      // Shoes
+      _,_,SH,SH,SH,SH,_,_,_,SH,SH,SH,SH,_,_,_,
+
+      // Empty
+      _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,
+      _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,
+    ];
+
+    // =====================================
+    // COMBINE PIXELS
+    // =====================================
+
+    const pixels = [
+      ...TOP,
+      ...BOTTOM
+    ];
+
+    const W = 16;
+    const HGT = 18;
+
+    // =====================================
+    // SMALL CANVAS
+    // =====================================
+
+    const ctx = document
+      .getElementById('c')
+      .getContext('2d');
+
+    const img = ctx.createImageData(W, HGT);
+
+    for (let i = 0; i < pixels.length; i++) {
+
+      const px = pixels[i];
+      const j = i * 4;
+
+      img.data[j]     = (px >>> 24) & 0xFF;
+      img.data[j + 1] = (px >>> 16) & 0xFF;
+      img.data[j + 2] = (px >>> 8)  & 0xFF;
+      img.data[j + 3] =  px         & 0xFF;
+    }
+
+    ctx.putImageData(img, 0, 0);
+
+    // =====================================
+    // BIG PREVIEW
+    // =====================================
+
+    const big = document
+      .getElementById('big')
+      .getContext('2d');
+
+    big.imageSmoothingEnabled = false;
+
+    big.drawImage(
+      document.getElementById('c'),
+      0,
+      0,
+      W,
+      HGT,
+      0,
+      0,
+      160,
+      180
+    );
+
+    // =====================================
+    // DOWNLOAD
+    // =====================================
+
+    function download() {
+
+      const a = document.createElement('a');
+
+      a.download = 'sprite.png';
+
+      a.href = document
+        .getElementById('c')
+        .toDataURL('image/png');
+
+      a.click();
+    }
+
+  </script>
+
+</body>
+</html>

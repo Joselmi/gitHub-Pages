@@ -1,0 +1,192 @@
+/*
+ * SVG feTurbulence texture parameters (task 1.2)
+ * Each background uses: type, baseFrequency (bf), numOctaves (oct)
+ * feColorMatrix values format: [rC rB gC gB bC bB] where output = C*turbulence + B (bias)
+ *
+ * grass:    fractalNoise, bf 0.4,  oct 4  — rC0.12 rB0.10 gC0.18 gB0.24 bC0.05 bB0.05
+ * stone:    turbulence,   bf 0.65, oct 3  — rC0.12 rB0.18 gC0.08 gB0.13 bC0.05 bB0.09
+ * metal:    fractalNoise, bf 1.2,  oct 2  — rC0.06 rB0.07 gC0.06 gB0.08 bC0.08 bB0.12
+ * wood:     fractalNoise, bf 0.3,  oct 5  — rC0.15 rB0.22 gC0.08 gB0.14 bC0.03 bB0.06
+ * space:    fractalNoise, bf 0.08, oct 4  — rC0.03 rB0.02 gC0.02 gB0.03 bC0.08 bB0.06
+ * concrete: turbulence,   bf 0.8,  oct 2  — rC0.08 rB0.10 gC0.07 gB0.10 bC0.08 bB0.12
+ * dirt:     fractalNoise, bf 0.6,  oct 3  — rC0.10 rB0.36 gC0.07 gB0.25 bC0.03 bB0.10
+ * water:    fractalNoise, bf 0.25, oct 3  — rC0.02 rB0.05 gC0.06 gB0.18 bC0.12 bB0.38
+ */
+
+/* ══════════════════════════════════════════════
+   THEME: MAP (Home / World Map)
+   Pokémon FireRed/LeafGreen — bright daylight
+   ══════════════════════════════════════════════ */
+body.theme-map {
+  --color-primary: #78c840;
+  --color-accent:  #4a9a20;
+  --color-bg:      #1a2e0a;
+  --color-text:    #e8f8c0;
+  --color-node:    #2a4a10;
+}
+
+/* ══════════════════════════════════════════════
+   THEME: ROCKET LEAGUE
+   Workshop / garage interior — dark metal
+   ══════════════════════════════════════════════ */
+body.theme-rl {
+  --color-primary: #00cfff;
+  --color-bg: #03071a;
+  --color-accent: #ff6a00;
+  --color-text: #8ecfff;
+  --color-node: #0a1a30;
+}
+
+/* task 8.1 — metallic SVG feTurbulence ceiling/wall */
+body.theme-rl::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: #060c1e;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.06 0 0 0 0.07 0.06 0 0 0 0.08 0.08 0 0 0 0.12 0 0 0 1 0'/></filter><rect width='200' height='200' filter='url(%23t)'/></svg>");
+  background-blend-mode: screen;
+  z-index: -2;
+}
+
+body.theme-rl::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 35% at 20% 90%, rgba(255,100,0,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 35% at 80% 90%, rgba(0,190,255,0.18) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════
+   THEME: HALO
+   UNSC bunker interior — dark space/metal
+   ══════════════════════════════════════════════ */
+body.theme-halo {
+  --color-primary: #5aff8a;
+  --color-bg: #060d08;
+  --color-accent: #3ddc68;
+  --color-text: #8abfa0;
+  --color-node: #0a1a0f;
+}
+
+/* task 9.1 — space dust SVG feTurbulence */
+body.theme-halo::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: #05080a;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='0.08' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.03 0 0 0 0.02 0.02 0 0 0 0.03 0.08 0 0 0 0.06 0 0 0 1 0'/></filter><rect width='200' height='200' filter='url(%23t)'/></svg>");
+  background-blend-mode: screen;
+  z-index: -2;
+}
+
+body.theme-halo::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(61,220,104,0.08) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════
+   THEME: RAINBOW SIX SIEGE
+   Tactical ops room — dark concrete
+   ══════════════════════════════════════════════ */
+body.theme-r6 {
+  --color-primary: #ff8c00;
+  --color-bg: #0b0c0d;
+  --color-accent: #ff8c00;
+  --color-text: #a89e8c;
+  --color-node: #1a1712;
+}
+
+/* task 10.1 — concrete SVG feTurbulence */
+body.theme-r6::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: #0c0d0e;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='t'><feTurbulence type='turbulence' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.08 0 0 0 0.10 0.07 0 0 0 0.10 0.08 0 0 0 0.12 0 0 0 1 0'/></filter><rect width='200' height='200' filter='url(%23t)'/></svg>");
+  background-blend-mode: screen;
+  z-index: -2;
+}
+
+body.theme-r6::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 30% 40%, rgba(255,120,0,0.06) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════
+   THEME: COD ZOMBIES (IX — Stone Catacombs)
+   Ancient stone interior — dark crimson
+   ══════════════════════════════════════════════ */
+body.theme-cod {
+  --color-primary: #cc2200;
+  --color-bg: #0c0806;
+  --color-accent: #cc2200;
+  --color-text: #b09070;
+  --color-node: #1a100a;
+}
+
+/* task 11.1 — stone SVG feTurbulence ceiling/wall */
+body.theme-cod::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: #100806;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='t'><feTurbulence type='turbulence' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.12 0 0 0 0.18 0.08 0 0 0 0.13 0.05 0 0 0 0.09 0 0 0 1 0'/></filter><rect width='200' height='200' filter='url(%23t)'/></svg>");
+  background-blend-mode: multiply;
+  z-index: -2;
+}
+
+body.theme-cod::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 60% at 5% 50%,  rgba(180,40,0,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 95% 50%, rgba(180,40,0,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(100,10,0,0.35) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════
+   THEME: CV (Library / Guild Hall)
+   Warm medieval library — candlelit wood
+   ══════════════════════════════════════════════ */
+body.theme-cv {
+  --color-primary: #c8a84b;
+  --color-bg: #080a0c;
+  --color-accent: #c8a84b;
+  --color-text: #9a8a6a;
+  --color-node: #12100e;
+}
+
+/* task 12.1 — warm wood SVG feTurbulence ceiling/wall */
+body.theme-cv::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: #100c06;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='0.3' numOctaves='5' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.15 0 0 0 0.22 0.08 0 0 0 0.14 0.03 0 0 0 0.06 0 0 0 1 0'/></filter><rect width='200' height='200' filter='url(%23t)'/></svg>");
+  background-blend-mode: multiply;
+  z-index: -2;
+}
+
+/* task 12.5 — strong warm vignette */
+body.theme-cv::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 60% at 50% 50%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.75) 100%);
+  z-index: -1;
+  pointer-events: none;
+}

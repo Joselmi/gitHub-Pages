@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JL Santiago — Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    /* ── Room: UNSC Bunker interior ── */
+
+    /* task 9.3 — holographic display panels */
+    .halo-display {
+      position: fixed;
+      background: rgba(10,30,15,0.85);
+      border: 1px solid rgba(61,220,104,0.5);
+      box-shadow: 0 0 16px rgba(61,220,104,0.2), inset 0 0 12px rgba(0,0,0,0.8);
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .halo-display::after {
+      content: '';
+      position: absolute;
+      top: -4px; left: 0; right: 0;
+      height: 3px;
+      background: rgba(61,220,104,0.8);
+      box-shadow: 0 0 6px #5aff8a;
+      animation: holo-scan 3s linear infinite;
+    }
+
+    .halo-display-left  { top: 80px; left: 2%; width: 120px; height: 140px; }
+    .halo-display-right { top: 80px; right: 2%; width: 120px; height: 140px; }
+    .halo-display-right2 { top: 240px; right: 2%; width: 80px; height: 90px; animation-delay: -1.5s; }
+
+    /* task 9.2 — metal grid floor */
+    .room-floor {
+      background-color: #060c0a;
+      background-image:
+        repeating-linear-gradient(0deg,  transparent, transparent 11px, rgba(61,220,104,0.06) 11px, rgba(61,220,104,0.06) 12px),
+        repeating-linear-gradient(90deg, transparent, transparent 11px, rgba(61,220,104,0.06) 11px, rgba(61,220,104,0.06) 12px);
+    }
+
+    /* task 9.4 — space window at top */
+    .halo-window {
+      position: fixed;
+      top: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 80px;
+      background: #02040e;
+      border: 1px solid rgba(61,220,104,0.3);
+      box-shadow: 0 0 20px rgba(0,10,40,0.8), inset 0 0 20px rgba(0,0,0,0.9);
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* star field inside window */
+    .halo-window::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1px 1px at 15% 30%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 72% 50%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(2px 2px at 45% 70%, rgba(200,220,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 75%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 15%, rgba(255,255,255,0.9) 0%, transparent 100%);
+    }
+
+    .halo-window::after {
+      content: 'VIEWPORT — SECTOR 7G';
+      position: absolute;
+      bottom: 4px;
+      right: 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.28rem;
+      color: rgba(61,220,104,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Content ── */
+    .game-title {
+      font-size: 1rem;
+      color: var(--color-primary);
+      text-shadow: 0 0 20px var(--color-primary);
+      margin-bottom: 6px;
+    }
+
+    .game-subtitle {
+      font-size: 0.38rem;
+      color: var(--color-accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 36px;
+    }
+
+    .game-section { margin-bottom: 32px; }
+
+    .game-section h2 {
+      font-size: 0.45rem;
+      color: var(--color-accent);
+      margin-bottom: 18px;
+      letter-spacing: 0.15em;
+      border-bottom: 1px solid rgba(61,220,104,0.2);
+      padding-bottom: 8px;
+    }
+
+    .mission {
+      margin-bottom: 24px;
+      padding-left: 16px;
+      border-left: 2px solid rgba(61,220,104,0.3);
+    }
+
+    .mission-header {
+      font-family: var(--font-pixel);
+      font-size: 0.38rem;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .mission-meta {
+      font-family: var(--font-pixel);
+      font-size: 0.3rem;
+      color: rgba(61,220,104,0.6);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .mission-status {
+      display: inline-block;
+      font-family: var(--font-pixel);
+      font-size: 0.28rem;
+      color: #5aff8a;
+      border: 1px solid #3ddc68;
+      padding: 2px 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .mission ul {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--color-text);
+      line-height: 1.8;
+      list-style: none;
+      padding: 0;
+    }
+
+    .mission ul li::before { content: '▶ '; color: var(--color-accent); font-size: 0.7rem; }
+  </style>
+</head>
+<body class="theme-halo scrollable">
+
+  <nav class="game-nav">
+    <a href="index.html" class="nav-home">⌂ MAP</a>
+    <a href="cv.html">PLAYER PROFILE</a>
+    <a href="rocket-league.html">SKILLS</a>
+    <a href="halo.html" class="active">EXPERIENCE</a>
+    <a href="rainbow-six.html">EDUCATION</a>
+    <a href="cod.html">ACHIEVEMENTS</a>
+  </nav>
+
+  <!-- task 7.3 / 9.3–9.4 — room interior elements -->
+  <div class="halo-window"></div>
+  <div class="halo-display halo-display-left"></div>
+  <div class="halo-display halo-display-right"></div>
+  <div class="halo-display halo-display-right2"></div>
+  <div class="room-floor"></div>
+
+  <div class="page-content">
+    <div class="content-panel panel-screen">
+
+      <h1 class="game-title">MISSION LOG</h1>
+      <div class="game-subtitle">// EXPERIENCE &amp; PROJECTS //</div>
+
+      <div class="game-section">
+        <h2>── ACTIVE MISSIONS ──</h2>
+
+        <div class="mission">
+          <div class="mission-header">Nombre de la empresa / organización</div>
+          <div class="mission-meta">Rol · Ene 2024 — Presente · CDMX</div>
+          <span class="mission-status">▶ IN PROGRESS</span>
+          <ul>
+            <li>Descripción de responsabilidad o logro principal</li>
+            <li>Herramientas o tecnologías utilizadas</li>
+            <li>Impacto medible o resultado</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="game-section">
+        <h2>── COMPLETED MISSIONS ──</h2>
+
+        <div class="mission">
+          <div class="mission-header">Proyecto / Prácticas anteriores</div>
+          <div class="mission-meta">Rol · Ago 2023 — Dic 2023 · Remoto</div>
+          <span class="mission-status">✓ COMPLETED</span>
+          <ul>
+            <li>Análisis de datos con Python y pandas</li>
+            <li>Modelación predictiva aplicada al problema de negocio</li>
+            <li>Presentación de resultados a stakeholders</li>
+          </ul>
+        </div>
+
+        <div class="mission">
+          <div class="mission-header">Proyecto académico destacado</div>
+          <div class="mission-meta">Investigación · Ago 2022 — Dic 2022 · ITAM</div>
+          <span class="mission-status">✓ COMPLETED</span>
+          <ul>
+            <li>Implementación de modelos de series de tiempo en R</li>
+            <li>Análisis estadístico con datos reales del sector financiero</li>
+            <li>Documentación técnica y presentación ante profesores</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="game-section">
+        <h2>── INTEL NOTES ──</h2>
+        <p style="font-family:var(--font-body);font-size:0.82rem;color:var(--color-text);line-height:1.8;">
+          Actualiza esta sección con tu experiencia real — internships, proyectos freelance, investigaciones o trabajos de clase relevantes.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/loading.js"></script>
+</body>
+</html>
