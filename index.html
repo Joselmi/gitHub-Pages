@@ -24,14 +24,27 @@
         <div class="sp-placeholder" id="sp-placeholder" style="display:none;">🧍</div>
       </div>
       <div class="sp-info">
-        <div class="sp-name">JOSE LUIS</div>
-        <div class="sp-class">CLASS: Actuario &amp;<br/>Cs. de Datos<br/><br/>GUILD: ITAM · CDMX<br/>LEVEL: 8° semestre</div>
+        <div class="sp-identity">
+          <div class="sp-name">
+            <span>JOSE LUIS</span>
+            <span>SANTIAGO HEREDIA</span>
+          </div>
+          <div class="sp-class">
+            CLASS: Actuario &amp; Cs. de Datos<br>
+            GUILD: ITAM &middot; CDMX<br>
+            LEVEL: 8&deg; semestre
+          </div>
+        </div>
         <div class="sp-stats-title">── STATS ──</div>
-        <div class="stat-bar"><span class="stat-label">SQL</span><div class="stat-track" data-fill="8"></div></div>
-        <div class="stat-bar"><span class="stat-label">Python</span><div class="stat-track" data-fill="7"></div></div>
-        <div class="stat-bar"><span class="stat-label">Math</span><div class="stat-track" data-fill="9"></div></div>
-        <div class="stat-bar"><span class="stat-label">Power BI</span><div class="stat-track" data-fill="5"></div></div>
-        <div class="stat-bar"><span class="stat-label">Inglés</span><div class="stat-track" data-fill="8"></div></div>
+        <div class="sp-stats-list">
+          <div class="stat-bar"><span class="stat-label">SQL</span><div class="stat-track" data-fill="8"></div></div>
+          <div class="stat-bar"><span class="stat-label">Python</span><div class="stat-track" data-fill="7"></div></div>
+          <div class="stat-bar"><span class="stat-label">Math/Stats</span><div class="stat-track" data-fill="9"></div></div>
+          <div class="stat-bar"><span class="stat-label">Power BI</span><div class="stat-track" data-fill="5"></div></div>
+          <div class="stat-bar"><span class="stat-label">Excel</span><div class="stat-track" data-fill="7"></div></div>
+          <div class="stat-bar"><span class="stat-label">R</span><div class="stat-track" data-fill="5"></div></div>
+          <div class="stat-bar"><span class="stat-label">Inglés</span><div class="stat-track" data-fill="8"></div></div>
+        </div>
         <button class="sp-select-btn" id="sp-select-btn">► PRESS START ◄</button>
       </div>
     </div>
@@ -39,11 +52,12 @@
 
   <!-- Map Canvas — FireRed style tile world -->
   <div id="map-screen">
-    <canvas id="map-canvas" width="640" height="480"></canvas>
+    <canvas id="map-canvas" width="1120" height="800"></canvas>
+    <button id="fullscreen-btn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
   </div>
 
   <!-- Map hint -->
-  <div id="map-hint">ARROW KEYS TO WALK · WALK INTO A BUILDING TO ENTER</div>
+  <div id="map-hint">ARROW KEYS TO WALK · ENTER / SPACE TO READ SIGNS · WALK INTO A DOOR TO ENTER · F FOR FULLSCREEN</div>
 
   <script src="js/loading.js"></script>
   <script src="js/select-player.js"></script>

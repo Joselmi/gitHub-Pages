@@ -13,7 +13,7 @@ The home page (`index.html`) SHALL display a full-screen 2D top-down tile map in
 
 ---
 
-### Requirement: Sprite navigates via arrow keys (free tile movement)
+### Requirement: Sprite navigates via arrow keys
 The sprite SHALL move one tile at a time in response to held arrow keys, with smooth lerp animation between tile positions.
 
 #### Scenario: Arrow key held — sprite moves one tile
@@ -28,17 +28,6 @@ The sprite SHALL move one tile at a time in response to held arrow keys, with sm
 - **WHEN** the user presses an arrow key and the target tile is a WALL
 - **THEN** the sprite does not move; no error or visible glitch occurs
 
----
-
-### Requirement: Walking into a door tile triggers page navigation
-When the sprite steps onto a DOOR tile, the site navigates to that building's page.
-
-#### Scenario: Sprite steps onto a door tile
-- **WHEN** the player moves onto a tile marked as a DOOR constant (DOOR_CV, DOOR_RL, DOOR_HALO, DOOR_R6, DOOR_COD)
-- **THEN** the loading screen plays and `location.href` changes to the corresponding page URL (`cv.html`, `rocket-league.html`, `halo.html`, `rainbow-six.html`, `cod.html`)
-
----
-
 ### Requirement: Sprite animates with walking frames
 The sprite SHALL cycle through walking animation frames during movement.
 
@@ -49,6 +38,17 @@ The sprite SHALL cycle through walking animation frames during movement.
 #### Scenario: Sprite is idle
 - **WHEN** the sprite is stationary
 - **THEN** the sprite displays the IDLE frame with no animation
+
+---
+
+## ADDED Requirements
+
+### Requirement: Walking into a door tile triggers page navigation
+When the sprite steps onto a DOOR tile, the site SHALL navigate to that building's page.
+
+#### Scenario: Sprite steps onto a door tile
+- **WHEN** the player moves onto a tile marked as a DOOR constant (DOOR_CV, DOOR_RL, DOOR_HALO, DOOR_R6, DOOR_COD)
+- **THEN** the loading screen plays and `location.href` changes to the corresponding page URL (`cv.html`, `rocket-league.html`, `halo.html`, `rainbow-six.html`, `cod.html`)
 
 ---
 

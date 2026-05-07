@@ -1,50 +1,50 @@
-## Requirements — Custom Player Sprite
+## Purpose
 
-### Requirement: Sprite estilo Pokémon chibi con apariencia real del usuario
-El sprite del personaje en `world-map.js` SHALL usar proporciones Pokémon GBA clásico: cabeza grande, cuerpo compacto. Dimensiones: **16×18 px** (12 rows torso/cabeza + 6 rows piernas), escalado ×2 en pantalla (32×36 CSS px).
+Define the custom player sprite identity, palette, animation frames, and resilience expectations for rendering on the world map and related generated assets.
+
+## Requirements
+
+### Requirement: Sprite estilo Pokemon chibi con apariencia real del usuario
+El sprite del personaje en `world-map.js` SHALL usar proporciones Pokemon GBA/chibi: cabeza grande, cuerpo compacto, cabello negro visible, chamarra azul y pantalones cafes. El sprite se define en arreglos JS de pixeles y se escala en canvas con `imageSmoothingEnabled = false`.
 
 Paleta:
 - Cabello: `#1a1010` (negro oscuro)
-- Piel: `#c89060` (moreno cálido)
-- Ojos: `#2a1a0a` (café oscuro)
-- Chamarra: `#3f6fd1` (azul Pokémon-style)
+- Piel: `#c89060` (moreno calido)
+- Ojos: `#2a1a0a` (cafe oscuro)
+- Chamarra: `#3f6fd1` (azul)
 - Chamarra sombra/zipper: `#294b91`
 - Playera raya clara: `#f0f0f0`
 - Playera raya oscura: `#9c9c9c`
-- Pantalones: `#6b4a2bFF` (café)
+- Pantalones: `#6b4a2b` (cafe)
 - Pantalones sombra: `#4a321d`
 - Zapatos: `#050505` (negro)
 
-#### Scenario: Proporciones Pokémon chibi
+#### Scenario: Proporciones Pokemon chibi
 - **WHEN** se renderiza el sprite idle
-- **THEN** la cabeza ocupa ~8 rows de 12 (proporción grande característica del estilo chibi GBA), el cuerpo es compacto
-
-#### Scenario: Sprite visible tras viewport scaling
-- **WHEN** el canvas está escalado al viewport en 1920×1080
-- **THEN** el sprite mide al menos 64×72 px CSS (32×36 × factor ≈2.25)
+- **THEN** la cabeza ocupa una proporcion dominante del sprite y el cuerpo permanece compacto
 
 #### Scenario: Cabello negro sin gorra
 - **WHEN** se renderiza el frame idle
-- **THEN** las primeras 2 rows del sprite son cabello negro (`#1a1010`), sin pixels de color rojo
+- **THEN** las primeras filas visibles del sprite son cabello negro (`#1a1010`), sin pixels de gorra roja
 
-#### Scenario: Pantalones cafés visibles
+#### Scenario: Pantalones cafes visibles
 - **WHEN** se renderiza cualquier frame
-- **THEN** la sección de piernas usa color café (`#6b4a2b`), no azul marino
+- **THEN** la seccion de piernas usa color cafe (`#6b4a2b`) y sombra cafe (`#4a321d`)
 
-### Requirement: Tres frames de animación de caminata Pokémon-style
-El sprite SHALL tener tres frames: idle (piernas simétricas), step-L (pierna izquierda adelante/abajo), step-R (pierna derecha adelante/abajo). Los step frames alternan una pierna visiblemente más baja que la otra.
+### Requirement: Tres frames de animacion de caminata Pokemon-style
+El sprite SHALL tener tres frames: idle, step-L y step-R. Los step frames alternan una pierna visiblemente mas baja que la otra.
 
 #### Scenario: Alternancia de frames al caminar
-- **WHEN** el jugador mantiene presionada una tecla de flecha
-- **THEN** el frame alterna entre step-L y step-R cada paso (150 ms)
+- **WHEN** el jugador mantiene presionada una tecla de flecha y el movimiento procede a otro tile
+- **THEN** el frame alterna entre step-L y step-R cada paso
 
 #### Scenario: Frame idle al detenerse
 - **WHEN** el jugador suelta todas las teclas de flecha
-- **THEN** el sprite muestra el frame idle (walkFrame = 0)
+- **THEN** el sprite muestra el frame idle (`walkFrame = 0`)
 
 ### Requirement: Sprite no interrumpido por errores de tile drawing
-Si `drawBuilding` falla, el sprite SHALL seguir renderizándose en el mismo frame.
+El render loop SHALL keep the sprite drawing path isolated from optional decorative rendering failures so the player remains visible whenever possible.
 
-#### Scenario: Error en drawBuilding no cancela el sprite
-- **WHEN** `drawBuilding` lanza una excepción
-- **THEN** el error es capturado (try/catch), el game loop continúa y `drawSprite` se ejecuta en el mismo frame
+#### Scenario: Decoracion falla sin ocultar sprite
+- **WHEN** una decoracion opcional no puede dibujarse
+- **THEN** el loop de renderizado continua y el sprite sigue dibujandose en el frame
