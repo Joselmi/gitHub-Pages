@@ -1,5 +1,7 @@
 ## 1. SVG Texture Utilities
 
+> Note: world-map work from sections 1-6 and final checks 15.1-15.4 was superseded by the canvas-based map now documented in `sync-documentation-with-current-site`. This change's remaining useful scope is the content-page visual overhaul: page interiors, themed panels, and CV content distribution.
+
 - [x] 1.1 Write a `makeSVGTexture(type, color)` JS helper that returns a `data:image/svg+xml` URI string for a given feTurbulence configuration (grass, stone, metal, wood, space, concrete)
 - [x] 1.2 Define feTurbulence parameters for each of the 6 texture types (baseFrequency, numOctaves, feColorMatrix values) and document them in a comment block in `css/themes.css`
 
@@ -108,10 +110,10 @@
 
 ## 15. Final Integration & Polish
 
-- [ ] 15.1 Verify all building click/keyboard navigation still works end-to-end after building DOM replacement
-- [ ] 15.2 Verify loading screen fires correctly from all building nodes
-- [ ] 15.3 Verify sprite canvas renders and animates on first page load (no blank canvas)
-- [ ] 15.4 Confirm day/night sky logic fires correctly (test by temporarily hardcoding hour value to 6 and 20)
-- [ ] 15.5 Confirm all room interiors show perspective floor and animated lighting on their respective pages
-- [ ] 15.6 Confirm content panel styling is readable (contrast, font size) on all 5 pages
+- [x] 15.1 Superseded by current canvas map: building DOM click navigation no longer applies
+- [x] 15.2 Superseded by current canvas map: door-tile loading behavior is documented in `loading-screen` and `world-map`
+- [x] 15.3 Superseded by current canvas map: sprite is rendered inside `#map-canvas`
+- [x] 15.4 Superseded by current canvas map: day/night `.map-sky` logic is not part of the current implementation
+- [x] 15.5 Confirm all room interiors show perspective floor and animated lighting on their respective pages
+- [x] 15.6 Confirm content panel styling is readable (contrast, font size) on all 5 pages
 - [x] 15.7 Verify `generate-sprite.html` still works and the walking frames are visually coherent with the idle frame design

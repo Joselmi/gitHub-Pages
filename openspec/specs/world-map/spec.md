@@ -1,60 +1,63 @@
-## ADDED Requirements
+## Purpose
+
+Define the interactive home-page world map, including map rendering, player movement, signs, fullscreen controls, and page-entry behavior.
+
+## Requirements
 
 ### Requirement: World map renders as navigable 2D top-down map
-The home page (`index.html`) SHALL display a full-screen 2D top-down map in the style of a classic Mario World Map, with level nodes connected by visible paths and a pixel sprite character representing the player.
+The home page (`index.html`) SHALL display a full-screen 2D top-down tile map in the style of Pokemon FireRed/LeafGreen, rendered on a single HTML canvas. The world SHALL be larger than the visible camera viewport, with the player sprite kept near the center while the camera follows movement.
 
 #### Scenario: Map loads with sprite at start position
-- **WHEN** the user opens `index.html`
-- **THEN** the map renders with all level nodes visible, paths connecting them, and the sprite positioned at the designated START node
+- **WHEN** the user opens `index.html` and dismisses the select-player overlay
+- **THEN** the canvas renders the tile map with the sprite positioned near the center, all main page buildings reachable, and the arrow-key hint shown
 
-#### Scenario: Map shows all pages as level nodes
+#### Scenario: Map shows all pages as buildings
 - **WHEN** the map is rendered
-- **THEN** nodes for CV, Rocket League, Halo, Rainbow Six Siege, and Call of Duty Zombies are all visible and labeled
-
----
-
-### Requirement: Sprite navigates to node on click
-The sprite character SHALL animate along the map path to any clicked level node.
-
-#### Scenario: User clicks a reachable node
-- **WHEN** the user clicks on a level node on the map
-- **THEN** the sprite animates along the path from its current position to the clicked node, walking frame by frame
-
-#### Scenario: User clicks the node the sprite is already on
-- **WHEN** the user clicks the node where the sprite currently stands
-- **THEN** a page navigation to that page's URL is triggered (same as pressing Enter/confirm)
-
----
+- **THEN** buildings for CV, Rocket League, Halo, Rainbow Six Siege, and Call of Duty Zombies are visible as canvas-drawn structures, each with a nearby sign label and a door tile
 
 ### Requirement: Sprite navigates via arrow keys
-The sprite SHALL respond to keyboard arrow key input to move between adjacent nodes.
+The sprite SHALL move one tile at a time in response to held arrow keys, with smooth lerp animation between tile positions.
 
-#### Scenario: Arrow key pressed toward an adjacent node
-- **WHEN** the user presses an arrow key (Up, Down, Left, Right)
-- **THEN** the sprite animates to the adjacent node in that direction, if one exists
+#### Scenario: Arrow key held - sprite moves one tile
+- **WHEN** the user holds an arrow key (Up, Down, Left, Right)
+- **THEN** the sprite moves one tile in that direction every repeat interval after an initial delay
 
-#### Scenario: Arrow key pressed with no adjacent node in that direction
-- **WHEN** the user presses an arrow key with no node in that direction
-- **THEN** the sprite does not move and no error occurs
+#### Scenario: Arrow key released - sprite stops
+- **WHEN** the user releases all arrow keys
+- **THEN** the sprite stops at its current tile and displays the idle frame
 
----
-
-### Requirement: Arriving at a node triggers page entry
-When the sprite arrives at a node, the user can enter that page.
-
-#### Scenario: Sprite arrives at a node and user confirms
-- **WHEN** the sprite finishes walking to a node AND the user clicks the node again or presses Enter
-- **THEN** the loading screen plays and navigation to that page's URL begins
-
----
+#### Scenario: Arrow key pressed toward a blocked tile
+- **WHEN** the user presses an arrow key and the target tile is a tree, bush, fence, sign, building block, water, or other non-walkable tile
+- **THEN** the sprite does not move; no error or visible glitch occurs
 
 ### Requirement: Sprite animates with walking frames
 The sprite SHALL cycle through walking animation frames during movement.
 
 #### Scenario: Sprite is moving
-- **WHEN** the sprite is animating along a path
-- **THEN** the sprite image cycles through its walking frames using spritesheet `background-position` offsets
+- **WHEN** the sprite is animating to a new tile
+- **THEN** the sprite alternates between STEP_L and STEP_R frames on consecutive steps
 
 #### Scenario: Sprite is idle
-- **WHEN** the sprite is stationary at a node
-- **THEN** the sprite displays an idle frame (no walking animation)
+- **WHEN** the sprite is stationary
+- **THEN** the sprite displays the IDLE frame with no animation
+
+### Requirement: Walking into a door tile triggers page navigation
+When the sprite steps onto a DOOR tile, the site SHALL navigate to that building's page through the shared loading screen.
+
+#### Scenario: Sprite steps onto a door tile
+- **WHEN** the player moves onto a tile marked as a DOOR constant (DOOR_CV, DOOR_RL, DOOR_HALO, DOOR_R6, DOOR_COD)
+- **THEN** the loading screen plays and navigation begins to the corresponding page URL (`cv.html`, `rocket-league.html`, `halo.html`, `rainbow-six.html`, `cod.html`)
+
+### Requirement: Map signs display contextual CV section information
+The world map SHALL include sign tiles near each building that open a dialog with the CV section name and short guidance when the player bumps into or interacts near the sign.
+
+#### Scenario: Player interacts with a sign
+- **WHEN** the player presses Enter or Space while adjacent to a sign tile, or attempts to walk into a sign tile
+- **THEN** a pixel-style dialog appears with the sign title and body text for that building's CV section
+
+### Requirement: Fullscreen map control is available
+The world map SHALL provide a fullscreen control through both the visible fullscreen button and the `F` key.
+
+#### Scenario: Player toggles fullscreen
+- **WHEN** the player clicks the fullscreen button or presses `F` while no dialog is open
+- **THEN** the map screen enters or exits browser fullscreen mode

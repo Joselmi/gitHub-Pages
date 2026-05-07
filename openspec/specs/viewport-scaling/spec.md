@@ -1,23 +1,27 @@
-## ADDED Requirements
+## Purpose
+
+Define how the map canvas scales to different viewport sizes while preserving crisp pixel-art rendering.
+
+## Requirements
 
 ### Requirement: Canvas escala al viewport manteniendo aspect ratio
-El canvas del mapa SHALL ajustar su tamaño CSS para llenar el viewport disponible, preservando la relación de aspecto 4:3 (640:480), sin modificar las dimensiones internas del canvas ni la lógica del juego.
+El canvas del mapa SHALL ajustar su tamano CSS para llenar el viewport disponible, preservando la relacion de aspecto 7:5 del viewport interno `1120x800`, sin modificar las dimensiones internas del canvas ni la logica del juego.
 
-#### Scenario: Viewport más ancho que alto (landscape)
-- **WHEN** el viewport mide más de 640px de ancho y 480px de alto
-- **THEN** el canvas se escala hasta que su altura llene el viewport o su ancho llene el viewport (lo que ocurra primero), manteniendo 4:3
+#### Scenario: Viewport mas ancho que alto
+- **WHEN** el viewport es mas ancho que la relacion 7:5
+- **THEN** el canvas se escala hasta que su altura llene el viewport disponible, manteniendo 7:5
 
-#### Scenario: Viewport exactamente 640×480
-- **WHEN** el viewport mide exactamente 640×480 px
+#### Scenario: Viewport exactamente 1120x800
+- **WHEN** el viewport mide exactamente 1120x800 px
 - **THEN** el canvas se muestra sin escalar (factor 1.0)
 
-#### Scenario: Viewport más pequeño que el canvas
-- **WHEN** el viewport mide menos de 640px de ancho o menos de 480px de alto
-- **THEN** el canvas se escala hacia abajo (sin overflow ni scroll horizontal)
+#### Scenario: Viewport mas pequeno que el canvas
+- **WHEN** el viewport mide menos de 1120px de ancho o menos de 800px de alto
+- **THEN** el canvas se escala hacia abajo sin overflow horizontal
 
 ### Requirement: Renderizado pixel-perfect tras el escalado
-El canvas escalado SHALL usar `image-rendering: pixelated` para que los tiles y el sprite se vean con bordes nítidos (sin blurring por interpolación bilinear).
+El canvas escalado SHALL usar `image-rendering: pixelated` y `image-rendering: crisp-edges` para que tiles y sprite se vean con bordes nitidos.
 
-#### Scenario: Canvas escalado al doble
-- **WHEN** el canvas se muestra al doble de su resolución interna
-- **THEN** cada pixel del canvas ocupa exactamente 2×2 píxeles CSS sin suavizado
+#### Scenario: Canvas escalado
+- **WHEN** el canvas se muestra con un factor de escala distinto a 1
+- **THEN** los pixeles se mantienen nitidos sin suavizado bilinear perceptible

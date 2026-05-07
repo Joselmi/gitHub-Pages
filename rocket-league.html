@@ -46,6 +46,39 @@
       z-index: 2;
     }
 
+    .rl-props .rl-goal {
+      left: 16px;
+      top: 12%;
+      width: min(23vw, 310px);
+      color: #00cfff;
+      opacity: 0.86;
+      filter: drop-shadow(0 0 16px rgba(0,207,255,0.32)) drop-shadow(0 16px 20px rgba(0,0,0,0.7));
+    }
+
+    .rl-props .rl-octane {
+      right: 18px;
+      bottom: 22vh;
+      width: min(25vw, 340px);
+      color: #ff8c1a;
+      opacity: 0.95;
+      filter: drop-shadow(0 0 18px rgba(0,207,255,0.28)) drop-shadow(0 16px 20px rgba(0,0,0,0.82));
+    }
+
+    .rl-props .rl-ball {
+      left: 120px;
+      bottom: 20vh;
+      width: min(12vw, 142px);
+      color: #00cfff;
+      animation: prop-glow-pulse 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(255,255,255,0.32)) drop-shadow(0 16px 18px rgba(0,0,0,0.7));
+    }
+
+    @media (max-width: 760px) {
+      .rl-props .rl-goal { left: -44%; top: 10%; width: 92vw; opacity: 0.28; }
+      .rl-props .rl-octane { right: -38%; bottom: 18vh; width: 78vw; opacity: 0.34; }
+      .rl-props .rl-ball { left: -6%; bottom: 22vh; width: 24vw; opacity: 0.4; }
+    }
+
     /* task 8.2 — metal floor */
     .room-floor {
       background-color: #080c14;
@@ -158,6 +191,13 @@
       letter-spacing: 0.05em;
       opacity: 0.8;
     }
+
+    @media (max-width: 760px) {
+      .skill-grid { grid-template-columns: 1fr; }
+      .game-title { font-size: 0.72rem; }
+      .game-subtitle { font-size: 0.32rem; line-height: 1.7; }
+      .tag { font-size: 0.26rem; }
+    }
   </style>
 </head>
 <body class="theme-rl scrollable">
@@ -174,6 +214,17 @@
   <!-- task 7.3 / 8.3 — room interior elements -->
   <div class="rl-neon-ceiling"></div>
   <div class="rl-car-silhouette"></div>
+  <div class="game-props rl-props" aria-hidden="true">
+    <div class="game-prop rl-goal">
+      <img src="assets/porteria.png" alt="" />
+    </div>
+    <div class="game-prop rl-ball">
+      <img src="assets/balon.png" alt="" />
+    </div>
+    <div class="game-prop rl-octane">
+      <img src="assets/octane.png" alt="" />
+    </div>
+  </div>
   <div class="room-floor"></div>
 
   <div class="page-content">

@@ -80,6 +80,41 @@
       animation: radar-sweep 4s linear infinite;
     }
 
+    .r6-props .r6-sledge {
+      right: 24px;
+      top: 14%;
+      width: min(23vw, 315px);
+      color: #ff8c00;
+      opacity: 0.78;
+    }
+
+    .r6-sledge .sledge-strike {
+      transform-origin: 56% 42%;
+      animation: sledge-hit 2.8s cubic-bezier(.25,.8,.25,1) infinite;
+    }
+
+    .r6-sledge .sledge-dust {
+      animation: breach-dust 4.2s ease-in-out infinite;
+    }
+
+    .r6-props .r6-drone {
+      left: 30px;
+      bottom: 20vh;
+      width: min(19vw, 250px);
+      color: #ff8c00;
+      opacity: 0.85;
+      filter: drop-shadow(0 0 16px rgba(255,140,0,0.32)) drop-shadow(0 16px 18px rgba(0,0,0,0.76));
+    }
+
+    .r6-props .r6-drone .led {
+      animation: drone-led 1.2s step-end infinite;
+    }
+
+    @media (max-width: 760px) {
+      .r6-props .r6-sledge { right: -46%; top: 15%; width: 86vw; opacity: 0.3; }
+      .r6-props .r6-drone { left: -26%; bottom: 18vh; width: 58vw; opacity: 0.38; }
+    }
+
     /* task 10.2 — concrete floor */
     .room-floor {
       background-color: #0b0c0d;
@@ -180,6 +215,18 @@
       margin-bottom: 14px;
       letter-spacing: 0.05em;
     }
+
+    @media (max-width: 760px) {
+      .game-title { font-size: 0.72rem; line-height: 1.7; }
+      .game-subtitle { font-size: 0.32rem; line-height: 1.7; }
+      .dossier-block { padding: 16px 14px; }
+      .dossier-title,
+      .dossier-meta,
+      .course-tag,
+      .clearance-badge {
+        overflow-wrap: anywhere;
+      }
+    }
   </style>
 </head>
 <body class="theme-r6 scrollable">
@@ -200,6 +247,28 @@
   <div class="r6-screen r6-screen-4"></div>
   <div class="r6-radar">
     <div class="r6-radar-sweep"></div>
+  </div>
+  <div class="game-props r6-props" aria-hidden="true">
+    <div class="game-prop r6-sledge">
+      <svg viewBox="0 0 430 360">
+        <path d="M42 42h342v262H42z" fill="rgba(10,10,10,0.34)" stroke="rgba(255,140,0,0.28)" stroke-width="8"/>
+        <path d="M204 154l-48-67 68 42 34-74 10 86 84-25-70 57 76 50-92-9-18 87-32-80-88 45 58-74-95-14z" fill="rgba(255,140,0,0.12)" stroke="#ff8c00" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M210 156L85 92M220 166L370 95M232 184l120 92M204 190L78 280M226 148l12-106M190 171L50 160" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="4" stroke-linecap="round"/>
+        <g class="sledge-strike" transform="translate(254 40) rotate(33)">
+          <rect x="0" y="84" width="26" height="132" rx="6" fill="#1b1209" stroke="#ff8c00" stroke-width="5"/>
+          <rect x="-38" y="20" width="102" height="64" rx="8" fill="rgba(255,140,0,0.18)" stroke="#e5e5e5" stroke-width="5"/>
+          <path d="M-24 52h74" stroke="#ff8c00" stroke-width="5"/>
+        </g>
+        <g class="sledge-dust">
+          <circle cx="150" cy="135" r="18" fill="rgba(180,180,180,0.18)"/>
+          <circle cx="305" cy="194" r="24" fill="rgba(180,180,180,0.12)"/>
+          <circle cx="194" cy="245" r="16" fill="rgba(180,180,180,0.16)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="game-prop r6-drone">
+      <img src="assets/twitch.png" alt="" />
+    </div>
   </div>
   <div class="room-floor"></div>
 
@@ -238,18 +307,18 @@
         <h2>── SECONDARY TRAINING ──</h2>
 
         <div class="dossier-block">
-          <div class="dossier-title">Certificación / Curso relevante</div>
-          <div class="dossier-meta">Institución · Año</div>
+          <div class="dossier-title">Adobe Certified Professional — Dreamweaver</div>
+          <div class="dossier-meta">Adobe · 2022</div>
           <p>
-            Descripción breve del certificado o curso. Plataforma: Coursera, edX, DataCamp, etc.
+            Certificación oficial Adobe en desarrollo web con Dreamweaver: maquetación HTML/CSS, diseño responsive y flujo de trabajo para interfaces web profesionales.
           </p>
         </div>
 
         <div class="dossier-block">
-          <div class="dossier-title">Otro curso o formación complementaria</div>
-          <div class="dossier-meta">Institución · Año</div>
+          <div class="dossier-title">Microsoft Office Specialist — PowerPoint</div>
+          <div class="dossier-meta">Microsoft · 2017</div>
           <p>
-            Agrega aquí cursos extracurriculares, bootcamps, talleres o certificaciones adicionales.
+            Certificación oficial Microsoft en PowerPoint para comunicación visual avanzada: diseño de presentaciones ejecutivas, animaciones y flujos de trabajo colaborativos.
           </p>
         </div>
 

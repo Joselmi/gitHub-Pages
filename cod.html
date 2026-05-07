@@ -164,6 +164,30 @@
       background-blend-mode: screen, normal, normal;
     }
 
+    .cod-props .cod-zombie-hand {
+      left: 18px;
+      bottom: 10vh;
+      width: min(21vw, 285px);
+      color: #66b36a;
+      opacity: 0.88;
+      filter: drop-shadow(0 0 16px rgba(102,179,106,0.38)) drop-shadow(0 18px 20px rgba(0,0,0,0.82));
+    }
+
+    .cod-props .cod-raygun {
+      right: 18px;
+      bottom: 16vh;
+      width: min(24vw, 320px);
+      color: #46d9ff;
+      opacity: 0.86;
+      animation: prop-glow-pulse 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(70,217,255,0.42)) drop-shadow(0 18px 20px rgba(0,0,0,0.82));
+    }
+
+    @media (max-width: 760px) {
+      .cod-props .cod-zombie-hand { left: -24%; bottom: 13vh; width: 54vw; opacity: 0.36; }
+      .cod-props .cod-raygun { right: -42%; bottom: 18vh; width: 70vw; opacity: 0.34; }
+    }
+
     /* ── Content ── */
     .game-title {
       font-size: 1rem;
@@ -282,6 +306,18 @@
       color: var(--color-text);
       line-height: 1.75;
     }
+
+    @media (max-width: 760px) {
+      .game-title { font-size: 0.72rem; line-height: 1.7; }
+      .game-subtitle { font-size: 0.32rem; line-height: 1.7; }
+      .egg-item { padding: 14px 12px 14px 16px; gap: 10px; }
+      .egg-icon { font-size: 1.15rem; }
+      .egg-title,
+      .egg-meta,
+      .rarity-badge {
+        overflow-wrap: anywhere;
+      }
+    }
   </style>
 </head>
 <body class="theme-cod scrollable">
@@ -312,6 +348,14 @@
   </div>
 
   <div class="room-floor"></div>
+  <div class="game-props cod-props" aria-hidden="true">
+    <div class="game-prop cod-zombie-hand">
+      <img src="assets/zombie.png" alt="" />
+    </div>
+    <div class="game-prop cod-raygun">
+      <img src="assets/raygun.png" alt="" />
+    </div>
+  </div>
 
   <div class="page-content">
     <div class="content-panel panel-stone">

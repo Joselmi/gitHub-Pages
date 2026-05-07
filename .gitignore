@@ -10,5 +10,14 @@ Debug*/Debug*\ Libs
 *.xojo_uistate
 *.obsolete*
 mi-cv.md
-*.png
+!assets/balon.png
+!assets/cortana.png
+!assets/noble6.png
+!assets/octane.png
+!assets/porteria.png
+!assets/raygun.png
+!assets/twitch.png
+!assets/zombie.png
+!assets/photo.png
+!assets/sprite.png
 *.jpg

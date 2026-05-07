@@ -85,6 +85,38 @@
   100% { transform: scaleX(1)    scaleY(1)    translateY(0);    opacity: 0.95; filter: hue-rotate(0deg); }
 }
 
+@keyframes prop-glow-pulse {
+  0%, 100% { opacity: 0.62; filter: drop-shadow(0 0 12px currentColor); }
+  50%      { opacity: 0.86; filter: drop-shadow(0 0 28px currentColor); }
+}
+
+@keyframes hologram-flicker {
+  0%, 100% { opacity: 0.62; transform: translateY(0) scaleY(1); }
+  8%       { opacity: 0.2;  transform: translateY(1px) scaleY(0.98); }
+  10%      { opacity: 0.78; transform: translateY(0) scaleY(1.02); }
+  45%      { opacity: 0.55; }
+  48%      { opacity: 0.16; }
+  51%      { opacity: 0.72; }
+  80%      { opacity: 0.48; }
+}
+
+@keyframes breach-dust {
+  0%, 100% { opacity: 0.18; transform: translate(0, 0) scale(1); }
+  50%      { opacity: 0.35; transform: translate(8px, -5px) scale(1.05); }
+}
+
+@keyframes drone-led {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+@keyframes sledge-hit {
+  0%, 58%, 100% { transform: translate(254px, 40px) rotate(33deg); }
+  68%           { transform: translate(238px, 68px) rotate(18deg); }
+  74%           { transform: translate(256px, 42px) rotate(36deg); }
+  82%           { transform: translate(250px, 48px) rotate(30deg); }
+}
+
 /* ── Loading screen overlay ── */
 #loading-screen {
   position: fixed;
