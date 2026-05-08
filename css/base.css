@@ -48,12 +48,12 @@ nav.game-nav {
   background: rgba(0, 0, 0, 0.85);
   border-bottom: 2px solid var(--color-accent);
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.58rem;
 }
 
 nav.game-nav a {
   display: inline-block;
-  padding: 12px 14px;
+  padding: 13px 15px;
   color: var(--color-text);
   text-decoration: none;
   text-transform: uppercase;
@@ -378,8 +378,8 @@ h3 { font-size: 0.55rem; }
   position: absolute;
   display: block;
   max-width: min(42vw, 520px);
-  opacity: 0.72;
-  filter: drop-shadow(0 0 18px rgba(0,0,0,0.75));
+  opacity: 1;
+  filter: drop-shadow(0 16px 18px rgba(0,0,0,0.72));
 }
 
 .game-prop svg,
@@ -400,7 +400,7 @@ h3 { font-size: 0.55rem; }
 
   .game-prop {
     max-width: 58vw;
-    opacity: 0.42;
+    opacity: 0.9;
   }
 }
 
@@ -432,6 +432,8 @@ h3 { font-size: 0.55rem; }
 
   nav.game-nav a {
     flex: 0 0 auto;
+    padding: 12px 13px;
+    font-size: 0.52rem;
   }
 
   .content-panel {

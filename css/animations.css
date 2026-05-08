@@ -86,18 +86,18 @@
 }
 
 @keyframes prop-glow-pulse {
-  0%, 100% { opacity: 0.62; filter: drop-shadow(0 0 12px currentColor); }
-  50%      { opacity: 0.86; filter: drop-shadow(0 0 28px currentColor); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-3px) scale(1.02); }
 }
 
 @keyframes hologram-flicker {
-  0%, 100% { opacity: 0.62; transform: translateY(0) scaleY(1); }
-  8%       { opacity: 0.2;  transform: translateY(1px) scaleY(0.98); }
-  10%      { opacity: 0.78; transform: translateY(0) scaleY(1.02); }
-  45%      { opacity: 0.55; }
-  48%      { opacity: 0.16; }
-  51%      { opacity: 0.72; }
-  80%      { opacity: 0.48; }
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  8%       { transform: translateY(1px) scaleY(0.99); }
+  10%      { transform: translateY(0) scaleY(1.01); }
+  45%      { transform: translateY(0); }
+  48%      { transform: translateY(1px); }
+  51%      { transform: translateY(0); }
+  80%      { transform: translateY(-1px); }
 }
 
 @keyframes breach-dust {
@@ -111,10 +111,10 @@
 }
 
 @keyframes sledge-hit {
-  0%, 58%, 100% { transform: translate(254px, 40px) rotate(33deg); }
-  68%           { transform: translate(238px, 68px) rotate(18deg); }
-  74%           { transform: translate(256px, 42px) rotate(36deg); }
-  82%           { transform: translate(250px, 48px) rotate(30deg); }
+  0%, 58%, 100% { transform: translate(0, 0) rotate(198deg); }
+  68%           { transform: translate(18px, -20px) rotate(182deg); }
+  74%           { transform: translate(-4px, 4px) rotate(203deg); }
+  82%           { transform: translate(6px, -8px) rotate(194deg); }
 }
 
 /* ── Loading screen overlay ── */
