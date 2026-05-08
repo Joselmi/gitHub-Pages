@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/themes.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/slides.css" />
   <style>
     /* ── Room: Tactical Ops Room interior ── */
 
@@ -43,6 +44,7 @@
 
     /* task 10.4 — radar */
     .r6-radar {
+      display: none;
       position: fixed;
       bottom: 38vh;
       left: 4%;
@@ -81,20 +83,17 @@
     }
 
     .r6-props .r6-sledge {
-      right: 24px;
-      top: 14%;
-      width: min(23vw, 315px);
+      right: -12px;
+      top: 18%;
+      width: min(20vw, 280px);
       color: #ff8c00;
-      opacity: 0.78;
+      opacity: 1;
+      filter: drop-shadow(0 18px 20px rgba(0,0,0,0.78));
     }
 
-    .r6-sledge .sledge-strike {
-      transform-origin: 56% 42%;
+    .r6-sledge img {
+      transform-origin: 52% 72%;
       animation: sledge-hit 2.8s cubic-bezier(.25,.8,.25,1) infinite;
-    }
-
-    .r6-sledge .sledge-dust {
-      animation: breach-dust 4.2s ease-in-out infinite;
     }
 
     .r6-props .r6-drone {
@@ -102,8 +101,8 @@
       bottom: 20vh;
       width: min(19vw, 250px);
       color: #ff8c00;
-      opacity: 0.85;
-      filter: drop-shadow(0 0 16px rgba(255,140,0,0.32)) drop-shadow(0 16px 18px rgba(0,0,0,0.76));
+      opacity: 1;
+      filter: drop-shadow(0 16px 18px rgba(0,0,0,0.76));
     }
 
     .r6-props .r6-drone .led {
@@ -111,8 +110,8 @@
     }
 
     @media (max-width: 760px) {
-      .r6-props .r6-sledge { right: -46%; top: 15%; width: 86vw; opacity: 0.3; }
-      .r6-props .r6-drone { left: -26%; bottom: 18vh; width: 58vw; opacity: 0.38; }
+      .r6-props .r6-sledge { right: -48%; top: 24%; width: 88vw; opacity: 0.9; }
+      .r6-props .r6-drone { left: -26%; bottom: 18vh; width: 58vw; opacity: 0.9; }
     }
 
     /* task 10.2 — concrete floor */
@@ -126,14 +125,14 @@
 
     /* ── Content ── */
     .game-title {
-      font-size: 1rem;
+      font-size: 1.3rem;
       color: var(--color-primary);
-      text-shadow: 0 0 16px var(--color-accent);
-      margin-bottom: 6px;
+      text-shadow: 0 0 20px var(--color-accent);
+      margin-bottom: 8px;
     }
 
     .game-subtitle {
-      font-size: 0.38rem;
+      font-size: 0.56rem;
       color: var(--color-accent);
       letter-spacing: 0.2em;
       margin-bottom: 36px;
@@ -142,7 +141,7 @@
     .game-section { margin-bottom: 32px; }
 
     .game-section h2 {
-      font-size: 0.45rem;
+      font-size: 0.62rem;
       color: var(--color-accent);
       margin-bottom: 18px;
       letter-spacing: 0.15em;
@@ -163,62 +162,62 @@
       position: absolute;
       left: -6px; top: 10px;
       color: var(--color-accent);
-      font-size: 0.9rem;
+      font-size: 1.1rem;
     }
 
     .dossier-title {
       font-family: var(--font-pixel);
-      font-size: 0.42rem;
+      font-size: 0.58rem;
       color: var(--color-primary);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .dossier-meta {
       font-family: var(--font-pixel);
-      font-size: 0.3rem;
+      font-size: 0.45rem;
       color: var(--color-accent);
-      opacity: 0.7;
-      margin-bottom: 10px;
+      opacity: 0.8;
+      margin-bottom: 12px;
       letter-spacing: 0.05em;
     }
 
     .dossier-block p {
       font-family: var(--font-body);
-      font-size: 0.82rem;
+      font-size: 1.1rem;
       color: var(--color-text);
-      line-height: 1.7;
+      line-height: 1.85;
     }
 
     .course-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .course-tag {
       font-family: var(--font-pixel);
-      font-size: 0.28rem;
+      font-size: 0.42rem;
       color: var(--color-accent);
-      border: 1px solid rgba(255,140,0,0.3);
-      padding: 4px 8px;
+      border: 1px solid rgba(255,140,0,0.4);
+      padding: 5px 10px;
       letter-spacing: 0.04em;
     }
 
     .clearance-badge {
       display: inline-block;
       font-family: var(--font-pixel);
-      font-size: 0.32rem;
+      font-size: 0.48rem;
       color: #000;
       background: var(--color-accent);
-      padding: 4px 10px;
-      margin-bottom: 14px;
+      padding: 5px 12px;
+      margin-bottom: 16px;
       letter-spacing: 0.05em;
     }
 
     @media (max-width: 760px) {
-      .game-title { font-size: 0.72rem; line-height: 1.7; }
-      .game-subtitle { font-size: 0.32rem; line-height: 1.7; }
+      .game-title { font-size: 0.9rem; line-height: 1.7; }
+      .game-subtitle { font-size: 0.44rem; line-height: 1.7; }
       .dossier-block { padding: 16px 14px; }
       .dossier-title,
       .dossier-meta,
@@ -245,26 +244,9 @@
   <div class="r6-screen r6-screen-2"></div>
   <div class="r6-screen r6-screen-3"></div>
   <div class="r6-screen r6-screen-4"></div>
-  <div class="r6-radar">
-    <div class="r6-radar-sweep"></div>
-  </div>
   <div class="game-props r6-props" aria-hidden="true">
     <div class="game-prop r6-sledge">
-      <svg viewBox="0 0 430 360">
-        <path d="M42 42h342v262H42z" fill="rgba(10,10,10,0.34)" stroke="rgba(255,140,0,0.28)" stroke-width="8"/>
-        <path d="M204 154l-48-67 68 42 34-74 10 86 84-25-70 57 76 50-92-9-18 87-32-80-88 45 58-74-95-14z" fill="rgba(255,140,0,0.12)" stroke="#ff8c00" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M210 156L85 92M220 166L370 95M232 184l120 92M204 190L78 280M226 148l12-106M190 171L50 160" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="4" stroke-linecap="round"/>
-        <g class="sledge-strike" transform="translate(254 40) rotate(33)">
-          <rect x="0" y="84" width="26" height="132" rx="6" fill="#1b1209" stroke="#ff8c00" stroke-width="5"/>
-          <rect x="-38" y="20" width="102" height="64" rx="8" fill="rgba(255,140,0,0.18)" stroke="#e5e5e5" stroke-width="5"/>
-          <path d="M-24 52h74" stroke="#ff8c00" stroke-width="5"/>
-        </g>
-        <g class="sledge-dust">
-          <circle cx="150" cy="135" r="18" fill="rgba(180,180,180,0.18)"/>
-          <circle cx="305" cy="194" r="24" fill="rgba(180,180,180,0.12)"/>
-          <circle cx="194" cy="245" r="16" fill="rgba(180,180,180,0.16)"/>
-        </g>
-      </svg>
+      <img src="assets/sledge-cutout.png" alt="" />
     </div>
     <div class="game-prop r6-drone">
       <img src="assets/twitch.png" alt="" />
@@ -273,62 +255,75 @@
   <div class="room-floor"></div>
 
   <div class="page-content">
-    <div class="content-panel panel-briefing">
+    <div class="content-panel panel-briefing has-slides">
 
       <h1 class="game-title">OPERATOR DOSSIER</h1>
       <div class="game-subtitle">// EDUCATION &amp; TRAINING //</div>
 
-      <div class="game-section">
-        <h2>── PRIMARY CLEARANCE ──</h2>
+      <div class="slideshow">
 
-        <div class="dossier-block">
-          <span class="clearance-badge">CLEARANCE: ACTIVE</span>
-          <div class="dossier-title">Licenciatura en Actuaría</div>
-          <div class="dossier-meta">ITAM · Instituto Tecnológico Autónomo de México · 2021 — 2025</div>
-          <p>
-            Formación rigurosa en matemáticas, estadística, probabilidad y ciencias actuariales aplicadas.
-            Especialización en ciencia de datos: modelación, machine learning y análisis cuantitativo.
-          </p>
-          <div class="course-grid">
-            <span class="course-tag">PROBABILIDAD</span>
-            <span class="course-tag">ESTADÍSTICA</span>
-            <span class="course-tag">CÁLCULO</span>
-            <span class="course-tag">ÁLGEBRA LINEAL</span>
-            <span class="course-tag">ECONOMETRÍA</span>
-            <span class="course-tag">MACHINE LEARNING</span>
-            <span class="course-tag">BASES DE DATOS</span>
-            <span class="course-tag">FINANZAS</span>
+        <div class="game-section slide active">
+          <h2>── PRIMARY CLEARANCE ──</h2>
+
+          <div class="dossier-block">
+            <span class="clearance-badge">CLEARANCE: ACTIVE</span>
+            <div class="dossier-title">Licenciatura en Actuaría</div>
+            <div class="dossier-meta">ITAM · Instituto Tecnológico Autónomo de México · 2021 — 2025</div>
+            <p>
+              Formación rigurosa en matemáticas, estadística, probabilidad y ciencias actuariales aplicadas.
+              Especialización en ciencia de datos: modelación, machine learning y análisis cuantitativo.
+            </p>
+            <div class="course-grid">
+              <span class="course-tag">PROBABILIDAD</span>
+              <span class="course-tag">ESTADÍSTICA</span>
+              <span class="course-tag">CÁLCULO</span>
+              <span class="course-tag">ÁLGEBRA LINEAL</span>
+              <span class="course-tag">ECONOMETRÍA</span>
+              <span class="course-tag">MACHINE LEARNING</span>
+              <span class="course-tag">BASES DE DATOS</span>
+              <span class="course-tag">FINANZAS</span>
+            </div>
           </div>
         </div>
 
-      </div>
+        <div class="game-section slide">
+          <h2>── SECONDARY TRAINING ──</h2>
 
-      <div class="game-section">
-        <h2>── SECONDARY TRAINING ──</h2>
+          <div class="dossier-block">
+            <div class="dossier-title">Adobe Certified Professional — Dreamweaver</div>
+            <div class="dossier-meta">Adobe · 2022</div>
+            <p>
+              Certificación oficial Adobe en desarrollo web con Dreamweaver: maquetación HTML/CSS, diseño responsive y flujo de trabajo para interfaces web profesionales.
+            </p>
+          </div>
 
-        <div class="dossier-block">
-          <div class="dossier-title">Adobe Certified Professional — Dreamweaver</div>
-          <div class="dossier-meta">Adobe · 2022</div>
-          <p>
-            Certificación oficial Adobe en desarrollo web con Dreamweaver: maquetación HTML/CSS, diseño responsive y flujo de trabajo para interfaces web profesionales.
-          </p>
+          <div class="dossier-block">
+            <div class="dossier-title">Microsoft Office Specialist — PowerPoint</div>
+            <div class="dossier-meta">Microsoft · 2017</div>
+            <p>
+              Certificación oficial Microsoft en PowerPoint para comunicación visual avanzada: diseño de presentaciones ejecutivas, animaciones y flujos de trabajo colaborativos.
+            </p>
+          </div>
         </div>
 
-        <div class="dossier-block">
-          <div class="dossier-title">Microsoft Office Specialist — PowerPoint</div>
-          <div class="dossier-meta">Microsoft · 2017</div>
-          <p>
-            Certificación oficial Microsoft en PowerPoint para comunicación visual avanzada: diseño de presentaciones ejecutivas, animaciones y flujos de trabajo colaborativos.
-          </p>
+        <div class="game-section slide">
+          <h2>── LANGUAGES ──</h2>
+          <div class="stat-bar"><span class="stat-label">Español</span><div class="stat-track" data-fill="10"></div></div>
+          <div class="stat-bar"><span class="stat-label">Inglés</span><div class="stat-track" data-fill="8"></div></div>
+          <div class="stat-bar"><span class="stat-label">Francés</span><div class="stat-track" data-fill="4"></div></div>
         </div>
 
       </div>
 
-      <div class="game-section">
-        <h2>── LANGUAGES ──</h2>
-        <div class="stat-bar"><span class="stat-label">Español</span><div class="stat-track" data-fill="10"></div></div>
-        <div class="stat-bar"><span class="stat-label">Inglés</span><div class="stat-track" data-fill="8"></div></div>
-        <div class="stat-bar"><span class="stat-label">Francés</span><div class="stat-track" data-fill="4"></div></div>
+      <div class="slide-nav">
+        <button class="slide-btn" id="slide-prev">◀ PREV</button>
+        <div class="slide-dots">
+          <div class="slide-dot active"></div>
+          <div class="slide-dot"></div>
+          <div class="slide-dot"></div>
+        </div>
+        <span class="slide-counter">1 / 3</span>
+        <button class="slide-btn" id="slide-next">NEXT ▶</button>
       </div>
 
     </div>
@@ -345,5 +340,6 @@
     });
   </script>
   <script src="js/loading.js"></script>
+  <script src="js/slides.js"></script>
 </body>
 </html>

@@ -1,0 +1,105 @@
+.slideshow { position: relative; }
+
+.game-section.slide { display: none; }
+.game-section.slide.active { display: block; }
+
+/* ── Panel with slides: constrained to viewport, internal scroll ── */
+.has-slides {
+  max-height: calc(100vh - 96px);
+  display: flex !important;
+  flex-direction: column;
+}
+
+/* Title/subtitle outside slideshow — don't grow */
+.has-slides .game-title,
+.has-slides .game-subtitle {
+  flex-shrink: 0;
+}
+
+/* Slideshow takes remaining space and scrolls within */
+.has-slides .slideshow {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+}
+
+.has-slides .slideshow::-webkit-scrollbar { width: 4px; }
+.has-slides .slideshow::-webkit-scrollbar-track { background: transparent; }
+.has-slides .slideshow::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* Nav always pinned at bottom of panel */
+.slide-nav {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  flex-wrap: wrap;
+}
+
+.slide-btn {
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  cursor: pointer;
+  padding: 7px 16px;
+  letter-spacing: 0.05em;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1;
+}
+
+.slide-btn:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: #000;
+}
+
+.slide-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.slide-counter {
+  font-family: var(--font-pixel);
+  font-size: 0.42rem;
+  color: var(--color-text);
+  letter-spacing: 0.1em;
+  min-width: 56px;
+  text-align: center;
+}
+
+.slide-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.slide-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--color-node);
+  border: 1px solid var(--color-accent);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.slide-dot.active {
+  background: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .has-slides {
+    max-height: calc(100vh - 72px);
+  }
+}
